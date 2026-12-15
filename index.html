@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c8eafa">
+<meta name="description" content="رونق — ركنك الهادئ للعناية الشخصية">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>رونق | أهتم بنفسي</title>
+</head>
+<body>
+<div class="app-shell">
+  <header class="app-header">
+    <button class="header-icon" id="homeButton" aria-label="الرئيسية">⌂</button>
+    <div class="brand"><img src="assets/icon-192.png" alt=""><span>رونق</span></div>
+    <button class="header-icon" id="settingsButton" aria-label="الإعدادات">⚙</button>
+  </header>
+
+  <main id="appMain">
+    <section class="page active" id="page-home">
+      <div class="welcome-art">
+        <div class="sparkle s1">✦</div><div class="sparkle s2">✧</div>
+        <div class="flower flower-a">✿</div><div class="flower flower-b">✿</div>
+        <div class="mirror-scene">
+          <div class="mirror-oval"><div class="mirror-shine"></div></div>
+          <div class="girl-back">
+            <div class="hair">
+              <div class="hair-bun"></div><div class="hair-flower">✿✿✿</div>
+            </div>
+            <div class="girl-neck"></div><div class="girl-shoulders"></div>
+            <div class="girl-bow">🎀</div>
+          </div>
+        </div>
+        <div class="welcome-plaque"><div class="crown">♛</div><h1>رونق</h1><p>لأنك تستحقين العناية والبهجة</p></div>
+      </div>
+      <button class="main-cta" id="startCare">♡ أهتم بنفسي</button>
+      <div class="home-shortcuts">
+        <button class="shortcut" data-go="daily"><span>🗓️</span>مهماتي اليومية</button>
+        <button class="shortcut" data-go="hairstyles"><span>🎀</span>تسريحاتي</button>
+        <button class="shortcut" data-go="tips"><span>🌼</span>فوائد النظافة</button>
+        <button class="shortcut" data-go="achievements"><span>🏆</span>إنجازاتي</button>
+      </div>
+      <p class="gentle-quote">كل عناية صغيرة هي لطف منكِ بنفسكِ ♡</p>
+    </section>
+
+    <section class="page" id="page-vanity">
+      <div class="page-heading"><button class="back" data-back>‹</button><h2>العناية الشخصية</h2><span class="heading-symbol">♡</span></div>
+      <div class="vanity-scene">
+        <div class="vanity-leaves left">❧</div><div class="vanity-leaves right">❧</div>
+        <div class="vanity-mirror"><div class="mirror-glint"></div><div class="mirror-crown">❀</div></div>
+        <div class="vanity-top" id="vanityItems"></div>
+        <div class="vanity-drawer"><span>رونق</span><span>✿</span><span>رونق</span></div>
+      </div>
+      <p class="hint">اضغطي على أي غرض لتشاهدي مهمته وطريقة العناية به.</p>
+      <div class="item-detail" id="itemDetail"><div class="detail-icon">🌷</div><div><b>أغراض عنايتك</b><p>اختاري غرضًا من الطاولة لعرض تفاصيله.</p></div></div>
+      <div class="section-label">أغراضي اليومية</div>
+      <div class="item-grid" id="itemGrid"></div>
+    </section>
+
+    <section class="page" id="page-daily">
+      <div class="page-heading"><button class="back" data-back>‹</button><h2>مهماتي اليومية</h2><span class="heading-symbol">♡</span></div>
+      <div class="date-ribbon" id="todayDate"></div>
+      <div id="dailyGroups"></div>
+      <div class="section-label">مهام أسبوعية</div>
+      <div class="weekly-grid" id="weeklyTasks"></div>
+      <div class="friday-task" id="fridayTask"></div>
+      <div class="daily-actions"><button class="soft-button" id="resetToday">إعادة ضبط مهام اليوم</button><button class="soft-button" id="openAchievements">مشاهدة إنجازاتي 🏆</button></div>
+    </section>
+
+    <section class="page" id="page-hairstyles">
+      <div class="page-heading"><button class="back" data-back>‹</button><h2>تسريحاتي</h2><span class="heading-symbol">♡</span></div>
+      <p class="hint">تسريحات عملية ومرتبة تناسب أيامك في المنزل.</p>
+      <div class="hairstyle-grid" id="hairstyleGrid"></div>
+      <div class="night-style">
+        <div class="night-title"><span>🌙</span><b>تسريحة الليل فقط</b></div>
+        <div class="braids-art"><div class="braid-head"></div><div class="braid braid-one"></div><div class="braid braid-two"></div><i>🎀</i></div>
+        <div><h3>الظفيرتان</h3><p>تسريحة ليلية بسيطة قبل النوم.</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-tips">
+      <div class="page-heading"><button class="back" data-back>‹</button><h2>فوائد النظافة ونصائح</h2><span class="heading-symbol">♡</span></div>
+      <div class="tips-cover"><div class="notebook"><span>النظافة سرّ</span><b>الجمال والصحة</b><i>♡</i></div><div class="flower-spray">✿ ❀ ✿</div></div>
+      <div class="tip-list" id="tipList"></div>
+      <div class="pink-note">كوني دائمًا مُنعمة بالبهجة ♡</div>
+    </section>
+
+    <section class="page" id="page-skincare">
+      <div class="page-heading"><button class="back" data-back>‹</button><h2>عناية ببشرتي</h2><span class="heading-symbol">♡</span></div>
+      <div class="skincare-art"><div class="hand-illustration">🤲🏻</div><div class="cream-jar">✿<small>كريم</small></div></div>
+      <div class="section-label">خطوات بسيطة لبشرة صحية</div>
+      <div class="care-steps" id="skinSteps"></div>
+      <div class="tip-card"><span>💡</span><div><b>نصيحة: البشرة النظيفة</b><p>اختبري أي منتج جديد على مساحة صغيرة أولًا، وتوقفي عنه إذا سبب تهيجًا. زيت الزيتون لا يناسب جميع أنواع البشرة.</p></div></div>
+    </section>
+
+    <section class="page" id="page-achievements">
+      <div class="page-heading"><button class="back" data-back>‹</button><h2>إنجازاتي</h2><span class="heading-symbol">🏆</span></div>
+      <div class="congrats-card"><div class="big-star">★</div><h2 id="congratsTitle">أحسنتِ!</h2><p id="congratsText">كل خطوة صغيرة تستحق التقدير.</p></div>
+      <div class="progress-circles" id="progressCircles"></div>
+      <div class="section-label">سجل إنجازاتي</div>
+      <div class="chart-card"><div class="chart-bars" id="weeklyChart"></div><div class="chart-labels"><span>الأحد</span><span>الاثنين</span><span>الثلاثاء</span><span>الأربعاء</span><span>الخميس</span><span>الجمعة</span><span>السبت</span></div></div>
+      <div class="achievement-summary" id="achievementSummary"></div>
+    </section>
+
+    <section class="page" id="page-settings">
+      <div class="page-heading"><button class="back" data-back>‹</button><h2>الإعدادات</h2><span class="heading-symbol">⚙</span></div>
+      <div class="settings-list">
+        <button class="setting-row" id="reminderSetting"><span>🔔</span><b>تذكيرات المهام</b><small id="reminderStatus">غير مفعّلة</small><i>›</i></button>
+        <button class="setting-row" id="timesSetting"><span>🕒</span><b>تحديد أوقات المهمة</b><small>تعديل الفترات</small><i>›</i></button>
+        <button class="setting-row" id="themeSetting"><span>🎨</span><b>اللغة والتصميم</b><small>العربية • ألوان رونق</small><i>›</i></button>
+        <button class="setting-row" id="aboutSetting"><span>ⓘ</span><b>حول التطبيق</b><small>معلومات رونق</small><i>›</i></button>
+        <button class="setting-row" id="shareSetting"><span>🔗</span><b>مشاركة التطبيق</b><small>نسخ رابط التطبيق</small><i>›</i></button>
+        <button class="setting-row" id="infoSetting"><span>♡</span><b>معلومات مهمة</b><small>الحفظ والخصوصية</small><i>›</i></button>
+      </div>
+      <div class="pink-note">ممتنة لكِ يا رونق ♡</div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="التنقل">
+    <button data-nav="home" class="selected"><span>⌂</span>الرئيسية</button>
+    <button data-nav="vanity"><span>🪞</span>عنايتي</button>
+    <button data-nav="daily"><span>☑</span>المهمات</button>
+    <button data-nav="hairstyles"><span>🎀</span>التسريحات</button>
+    <button data-nav="tips"><span>🌼</span>النصائح</button>
+  </nav>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></div></div>
+<script src="app.js"></script>
+</body></html>
