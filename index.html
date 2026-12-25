@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#062d43">
+  <meta name="description" content="رونق — رفيقتك الهادئة للعناية الشخصية والنظافة والجمال">
+  <title>رونق | عنايتي وجمالي</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <button class="icon-btn" id="settingsBtn" aria-label="الإعدادات">⚙</button>
+    <a class="brand" href="#home" data-view="home"><span>✿</span> رونق</a>
+    <div class="date-chip" id="todayDate"></div>
+  </header>
+
+  <main id="mainContent">
+    <section class="view active" id="view-home">
+      <div class="welcome-panel">
+        <div class="welcome-copy">
+          <span class="eyebrow">مساحة هادئة لكِ</span>
+          <h1>أهلاً بكِ في رونق</h1>
+          <p>اعتني بنفسك برفق، فالعناية عادة صغيرة تصنع فرقاً جميلاً.</p>
+          <button class="gold-btn" data-view="daily">ابدئي عنايتكِ <span>←</span></button>
+          <small class="welcome-note">خطوة هادئة كل يوم، بلا ضغط ولا مقارنة.</small>
+        </div>
+        <div class="hero-art" aria-label="رسم مستوحى من هوية رونق">
+          <img src="assets/hero-approved.jpg" alt="رسم رونق المعتمد" onerror="this.style.display='none'">
+          <div class="hero-overlay"><span>☾</span><b>رونق</b><small>جمالكِ يبدأ من عنايتكِ بنفسك</small></div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div><span class="eyebrow">إنجازات اليوم</span><h2>مهام العناية</h2></div>
+        <span class="date-pill" id="homeHijri"></span>
+      </div>
+      <div class="progress-card">
+        <div class="progress-ring" id="progressRing"><span id="progressPercent">0%</span></div>
+        <div class="progress-text"><strong id="progressTitle">بداية لطيفة</strong><p id="progressDescription">كل مهمة صغيرة هي عناية تستحق التقدير.</p><span id="progressCount">0 من 0 مهام</span></div>
+      </div>
+      <div class="task-card" id="homeTasks"></div>
+      <div class="completion-message" id="completionMessage" hidden>✦ أحسنتِ لاهتمامكِ بجمالكِ ✦<small>استمري برفق، فالثبات أجمل من الكمال.</small></div>
+
+      <div class="section-heading compact"><div><span class="eyebrow">مساحات رونق</span><h2>أقسام التطبيق</h2></div></div>
+      <div class="quick-grid">
+        <button class="quick-card" data-view="daily"><span class="quick-icon">🪞</span><b>عنايتي اليومية</b><small>روتين الصباح والمساء</small></button>
+        <button class="quick-card" data-view="weekly"><span class="quick-icon">🗓️</span><b>روتيني الأسبوعي</b><small>موعد العناية الكاملة</small></button>
+        <button class="quick-card" data-view="monthly"><span class="quick-icon">✿</span><b>العناية الشهرية</b><small>بعد انتهاء الحيض</small></button>
+        <button class="quick-card" data-view="cycle"><span class="quick-icon">🌙</span><b>تقويم الحيض</b><small>متابعة بالتاريخين</small></button>
+        <button class="quick-card" data-view="tips"><span class="quick-icon">📖</span><b>مكتبة النصائح</b><small>الاستحمام والشعر والبشرة</small></button>
+        <button class="quick-card" data-view="hairstyles"><span class="quick-icon">🎀</span><b>دفتر التسريحات</b><small>أفكار وخطوات تنفيذ</small></button>
+        <button class="quick-card" data-view="achievements"><span class="quick-icon">🏆</span><b>إنجازاتي</b><small>سجل خطواتكِ</small></button>
+        <button class="quick-card" data-view="guide"><span class="quick-icon">🧴</span><b>دليل العناية</b><small>منتجاتكِ المنزلية</small></button>
+      </div>
+    </section>
+
+    <section class="view" id="view-daily">
+      <div class="page-heading"><span class="eyebrow">عادات بسيطة ومحببة</span><h1>عنايتي اليومية</h1><p>اختاري الصباح أو المساء، وعلّمي على ما أنجزتِه.</p></div>
+      <div class="segmented">
+        <button class="segment active" data-period="morning">☀ الصباح</button>
+        <button class="segment" data-period="evening">☾ المساء</button>
+      </div>
+      <div class="routine-banner" id="dailyBanner"></div>
+      <div class="task-card large" id="dailyTasks"></div>
+      <div class="soft-tip" id="dailyTip"></div>
+      <button class="outline-btn" id="resetDaily">إعادة ضبط مهام اليوم</button>
+    </section>
+
+    <section class="view" id="view-weekly">
+      <div class="page-heading"><span class="eyebrow">موعدكِ الأسبوعي</span><h1>روتيني الأسبوعي</h1><p>الجمعة — يوم العناية الكاملة والراحة.</p></div>
+      <div class="feature-banner"><span class="feature-icon">✿</span><div><b>جمعة رونق</b><small>خصصي وقتاً هادئاً لنفسك دون استعجال.</small></div><span class="banner-date" id="fridayLabel"></span></div>
+      <div class="task-card large" id="weeklyTasks"></div>
+      <p class="muted-note">يمكنكِ إنجاز هذه المهام يوم الجمعة أو اختيار يوم آخر يناسب ظروفك.</p>
+    </section>
+
+    <section class="view" id="view-monthly">
+      <div class="page-heading"><span class="eyebrow">عناية أعمق على مهل</span><h1>العناية الشهرية</h1><p>تظهر الخطة بعد انتهاء الحيض بيومين وفق التاريخ الذي تسجلينه.</p></div>
+      <div class="cycle-gate" id="monthlyGate"></div>
+      <div class="task-card large" id="monthlyTasks"></div>
+      <div class="soft-tip">اختاري ما يناسب بشرتك وراحتك، ولا تستخدمي أي طريقة تسبب ألماً أو تهيجاً.</div>
+    </section>
+
+    <section class="view" id="view-tips">
+      <div class="page-heading"><span class="eyebrow">معرفة نافعة وعناية آمنة</span><h1>مكتبة النصائح</h1><p>ملاحظات عملية يمكنك الرجوع إليها في أي وقت.</p></div>
+      <div class="segmented wrap" id="tipTabs">
+        <button class="segment active" data-tip="bath">الاستحمام</button>
+        <button class="segment" data-tip="hair">الشعر</button>
+        <button class="segment" data-tip="skin">البشرة</button>
+        <button class="segment" data-tip="hygiene">النظافة</button>
+      </div>
+      <div id="tipsList" class="tips-list"></div>
+    </section>
+
+    <section class="view" id="view-hairstyles">
+      <div class="page-heading"><span class="eyebrow">أفكار أنيقة وبسيطة</span><h1>دفتر التسريحات</h1><p>اسم التسريحة وخطوات تنفيذها بالتدريج.</p></div>
+      <div id="hairstyleList" class="style-list"></div>
+    </section>
+
+    <section class="view" id="view-cycle">
+      <div class="page-heading"><span class="eyebrow">مساحة خاصة بكِ</span><h1>تقويم الحيض</h1><p>سجّلي التواريخ لتظهر لكِ المتابعة بالتاريخين الهجري والميلادي.</p></div>
+      <div class="cycle-summary" id="cycleSummary"></div>
+      <div class="calendar-card">
+        <div class="calendar-head"><button class="icon-btn" id="prevMonth">‹</button><div><b id="monthTitle"></b><small id="hijriMonthTitle"></small></div><button class="icon-btn" id="nextMonth">›</button></div>
+        <div class="calendar-grid weekdays"><span>الأحد</span><span>الإثنين</span><span>الثلاثاء</span><span>الأربعاء</span><span>الخميس</span><span>الجمعة</span><span>السبت</span></div>
+        <div class="calendar-grid" id="calendarDays"></div>
+        <div class="legend"><span><i class="period-dot"></i> أيام مسجلة</span><span><i class="predicted-dot"></i> توقع تقريبي</span></div>
+      </div>
+      <div class="cycle-entry">
+        <h3>تسجيل الدورة</h3>
+        <label>تاريخ بداية الحيض <input type="date" id="periodStart"></label>
+        <label>تاريخ انتهاء الحيض <input type="date" id="periodEnd"></label>
+        <label>ملاحظات اختيارية <textarea id="periodNotes" rows="2" placeholder="مثل الأعراض أو ملاحظاتك..."></textarea></label>
+        <button class="gold-btn full" id="savePeriod">حفظ التسجيل</button>
+      </div>
+      <div class="history-card"><h3>سجل الدورات</h3><div id="cycleHistory" class="history-list"></div></div>
+      <p class="muted-note">التوقعات تقريبية وليست تشخيصاً طبياً. قد تختلف الدورة من شهر لآخر.</p>
+    </section>
+
+    <section class="view" id="view-achievements">
+      <div class="page-heading"><span class="eyebrow">كل خطوة تُحسب</span><h1>إنجازاتي</h1><p>سجلّك يبدأ اليوم، ويكبر بعاداتك الصغيرة.</p></div>
+      <div class="stats-grid"><div class="stat-card"><b id="totalDone">0</b><small>مهمة مكتملة</small></div><div class="stat-card"><b id="activeDays">0</b><small>أيام نشيطة</small></div><div class="stat-card"><b id="streakDays">0</b><small>أيام متتابعة</small></div></div>
+      <div class="history-card"><h3>آخر إنجازاتك</h3><div id="achievementHistory" class="history-list"></div></div>
+      <button class="outline-btn" id="exportData">تصدير نسخة احتياطية</button>
+    </section>
+
+    <section class="view" id="view-guide">
+      <div class="page-heading"><span class="eyebrow">دليل المنتجات المتاحة</span><h1>دليل العناية</h1><p>استخدمي ما لديكِ باعتدال، ولا حاجة لشراء منتجات جديدة.</p></div>
+      <div class="product-grid" id="productGuide"></div>
+      <div class="soft-tip">اختبري أي منتج على مساحة صغيرة أولاً. أوقفيه إذا سبب حكة أو احمراراً. ماء الورد اختياري، وزيت الزيتون والفازلين قد يكونان ثقيلين على الوجه المختلط.</div>
+    </section>
+
+    <section class="view" id="view-more">
+      <div class="page-heading"><span class="eyebrow">مساحتكِ في رونق</span><h1>المزيد</h1><p>أدوات بسيطة لتنظيم رحلتك.</p></div>
+      <div class="menu-list">
+        <button data-view="monthly">✿ العناية الشهرية <span>←</span></button>
+        <button data-view="guide">🪞 دليل العناية <span>←</span></button>
+        <button data-view="achievements">🏆 إنجازاتي <span>←</span></button>
+        <button id="backupBtn">⬇ تنزيل نسخة احتياطية <span>←</span></button>
+        <button id="restoreBtn">↥ استعادة نسخة احتياطية <span>←</span></button>
+        <button id="clearDataBtn" class="danger">بدء سجل جديد ومسح بياناتي <span>←</span></button>
+      </div>
+      <input type="file" id="restoreFile" accept="application/json" hidden>
+      <p class="muted-note">تُحفظ البيانات على هذا الجهاز والمتصفح. احفظي نسخة احتياطية قبل تغيير الجهاز أو مسح بيانات المتصفح.</p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <button class="nav-item active" data-view="home"><span>⌂</span><small>الرئيسية</small></button>
+    <button class="nav-item" data-view="daily"><span>☀</span><small>عنايتي</small></button>
+    <button class="nav-item" data-view="tips"><span>✧</span><small>النصائح</small></button>
+    <button class="nav-item" data-view="achievements"><span>♕</span><small>إنجازاتي</small></button>
+    <button class="nav-item" data-view="more"><span>⋯</span><small>المزيد</small></button>
+  </nav>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="settingsDialog" class="modal">
+  <form method="dialog"><button class="modal-close" aria-label="إغلاق">×</button></form>
+  <h2>إعدادات رونق</h2>
+  <label>الاسم الذي يظهر في الترحيب <input id="userName" maxlength="24" placeholder="اتركيه فارغاً إن رغبتِ"></label>
+  <p class="muted-note">لا توجد إشعارات أو تذكيرات تلقائية. يمكنكِ تصدير بياناتك من قسم المزيد.</p>
+  <button class="gold-btn full" id="saveSettings">حفظ</button>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
